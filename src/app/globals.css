@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  /* Sophisticated Slate/Indigo Dark Theme inspired by premium enterprise dashboards */
+  --color-background: #09090b;
+  /* Very Dark Slate */
+  --color-foreground: #fafafa;
+  --color-card: #18191f;
+  /* Slightly lighter surface */
+  --color-card-foreground: #fafafa;
+  --color-popover: #18191f;
+  --color-popover-foreground: #fafafa;
+  --color-primary: #14b8a6;
+  /* Professional Teal Accent */
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #27272a;
+  --color-secondary-foreground: #fafafa;
+  --color-muted: #27272a;
+  --color-muted-foreground: #a1a1aa;
+  --color-accent: #14b8a6;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #27272a;
+  --color-input: #27272a;
+  --color-ring: #14b8a6;
+
+  /* Semantic status colors - clear and readable */
+  --color-success: #10b981;
+  /* Emerald */
+  --color-warning: #f59e0b;
+  /* Amber */
+  --color-error: #ef4444;
+  /* Red */
+  --color-info: #3b82f6;
+  /* Blue */
+
+  /* Chart colors - Professional, harmonious palette, NO PURPLE/INDIGO */
+  --color-chart-1: #14b8a6;
+  /* Teal */
+  --color-chart-2: #0ea5e9;
+  /* Sky Blue */
+  --color-chart-3: #3b82f6;
+  /* Blue */
+  --color-chart-4: #f59e0b;
+  /* Amber */
+  --color-chart-5: #f43f5e;
+  /* Rose */
+  --color-chart-6: #10b981;
+  /* Emerald */
+
+  /* Radius - standard rounded corners for professional look */
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Clean typography */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply tracking-tight font-medium;
+  }
+}
+
+/* Container */
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  max-width: 100%;
+
+  @media (width >=1536px) {
+    max-width: 1480px;
+  }
+}
+
+/* Sidebar styles */
+@utility sidebar {
+  width: 240px;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-card);
+}
+
+/* Metric card compact style */
+@utility metric-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+
+/* Status dot */
+@utility status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+/* Trend indicator */
+@utility trend-up {
+  color: var(--color-success);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+@utility trend-down {
+  color: var(--color-error);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Mini sparkline container */
+@utility sparkline {
+  height: 32px;
+  width: 100%;
+}
+
+/* List item style */
+@utility list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-radius: calc(var(--radius) - 2px);
+  transition: background-color 0.15s;
+
+  &:hover {
+    background-color: var(--color-muted);
+  }
+}
